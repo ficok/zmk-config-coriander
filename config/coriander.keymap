@@ -7,6 +7,7 @@
 #define LOWER  1
 #define RAISE  2
 #define ADJUST 3
+#define NUM    4
 
 /*
  * Position layout (46 keys). Mod row has no outer-column key on either half.
@@ -23,6 +24,9 @@
  */
 
 / {
+    #include "shortcut_macros.dtsi"
+    #include "nav_macros.dtsi"
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
@@ -37,40 +41,52 @@
         base_layer {
             display-name = "Base";
             bindings = <
-&kp ESC    &kp Q &kp W &kp E    &kp R     &kp T     &kp Y     &kp U      &kp I     &kp O   &kp P    &kp BSPC
-&kp TAB    &kp A &kp S &kp D    &kp F     &kp G     &kp H     &kp J      &kp K     &kp L   &kp SEMI &kp SQT
-&kp LSHFT  &kp Z &kp X &kp C    &kp V     &kp B     &kp N     &kp M      &kp COMMA &kp DOT &kp FSLH &kp RSHFT
-           &kp LCTRL &kp LGUI &kp LALT &mo LOWER &kp SPACE    &kp RET &mo RAISE &kp RALT &kp RGUI &kp RCTRL
+&kp TAB    &kp Q &kp W &kp E    &kp R     &kp T     &kp Y     &kp U      &kp I     &kp O   &kp P    &kp BSPC
+&kp ESC    &kp A &kp S &kp D    &kp F     &kp G     &kp H     &kp J      &kp K     &kp L   &kp SEMI &kp DQT
+&kp DEL    &kp Z &kp X &kp C    &kp V     &kp B     &kp N     &kp M      &kp COMMA &kp DOT &kp FSLH &kp RET
+           &kp LCTRL &kp LGUI &kp LSHFT &mo LOWER &kp SPACE    &mo NUM &mo RAISE &kp RALT &kp RGUI &kp RCTRL
             >;
         };
 
+        /* Lower = "nav" layer from the other config */
         lower_layer {
             display-name = "Lower";
             bindings = <
-&kp GRAVE &kp N1 &kp N2 &kp N3 &kp N4 &kp N5   &kp N6   &kp N7   &kp N8 &kp N9 &kp N0 &kp DEL
-&trans    &kp F1 &kp F2 &kp F3 &kp F4 &kp F5   &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp LBKT &kp RBKT
-&trans    &kp F6 &kp F7 &kp F8 &kp F9 &kp F10  &kp HOME &kp PG_DN &kp PG_UP &kp END &kp F11 &kp F12
-          &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans
+&trans &l_sel_l &w_sel_l &w_sel_r &l_sel_r &none       &kp PG_UP &none     &none     &kp DEL   &kp BSPC &trans
+&trans &l_mov_l &w_mov_l &w_mov_r &l_mov_r &sel_ln     &del_ln   &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &trans
+&trans &l_del_l &w_del_l &w_del_r &l_del_r &kp LSHFT   &kp PG_DN &none     &none     &none     &none    &trans
+       &trans &trans &trans &trans &trans              &trans &trans &trans &trans &trans
             >;
         };
 
+        /* Raise = "interp" layer from the other config */
         raise_layer {
             display-name = "Raise";
             bindings = <
-&trans &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp AMPS  &kp STAR &kp LPAR &kp RPAR &trans
-&trans &kp LBKT &kp RBKT &kp LBRC &kp RBRC &trans    &kp MINUS &kp EQUAL &kp UNDER &kp PLUS &kp BSLH &kp PIPE
-&trans &trans &trans &trans &trans &trans            &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV &kp C_PP &kp C_NEXT
-       &trans &trans &trans &trans &trans            &trans &trans &trans &trans &trans
+&trans &none     &kp LBKT  &kp LPAR &kp PLUS  &kp PRCNT   &kp AMPS  &kp MINUS &kp RPAR &kp RBKT &kp BSPC &trans
+&trans &kp EQUAL &kp GRAVE &kp LBRC &kp ASTRK &kp DLLR    &kp AT    &kp UNDER &kp RBRC &kp BSLH &kp FSLH &kp SQT
+&trans &kp COLON &kp LT    &kp HASH &kp EXCL  &kp TILDE   &kp CARET &kp QMARK &kp PIPE &kp GT   &kp SQT  &trans
+       &trans &trans &trans &trans &trans                 &trans &trans &trans &trans &trans
             >;
         };
 
         adjust_layer {
             display-name = "Adjust";
             bindings = <
-&bootloader &sys_reset &trans &trans &trans &trans       &trans &trans &trans &trans &trans &trans
+&bootloader &trans &trans &trans &trans &trans       &trans &trans &trans &trans &trans &bootloader
 &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &trans &trans &trans &trans &trans &trans
 &trans &bt BT_CLR &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
        &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans
+            >;
+        };
+
+        number_layer {
+            display-name = "Number";
+            bindings = <
+&kp F1 &kp F2 &kp F3 &kp F4 &kp F5  &kp F6     &kp F7 &kp F8   &kp F9 &kp F10 &kp F11 &kp F12
+&trans &kp N1 &kp N2 &kp N3 &kp N4  &kp N5     &kp N6 &kp N7   &kp N8 &kp N9 &kp N0   &trans
+&trans &none  &none  &none  &none   &none      &none  &none    &none  &none  &none    &trans
+       &trans &trans &trans &trans &trans      &trans &trans &trans &trans &trans
             >;
         };
     };
