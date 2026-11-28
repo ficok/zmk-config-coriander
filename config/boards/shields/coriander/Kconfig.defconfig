@@ -1,0 +1,16 @@
+if SHIELD_CORIANDER_LEFT
+
+config ZMK_KEYBOARD_NAME
+	default "coriander"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+	default y
+
+endif
+
+if SHIELD_CORIANDER_LEFT || SHIELD_CORIANDER_RIGHT
+
+config ZMK_SPLIT
+	default y
+
+endif

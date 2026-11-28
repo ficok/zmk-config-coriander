@@ -1,0 +1,8 @@
+---
+include:
+  - board: nice_nano//zmk
+    shield: coriander_left
+  - board: nice_nano//zmk
+    shield: coriander_right
+  - board: nice_nano//zmk
+    shield: settings_reset
