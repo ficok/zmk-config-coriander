@@ -41,10 +41,10 @@
         base_layer {
             display-name = "Base";
             bindings = <
-&kp TAB    &kp Q &kp W &kp E    &kp R     &kp T     &kp Y     &kp U      &kp I     &kp O   &kp P    &kp BSPC
-&kp ESC    &kp A &kp S &kp D    &kp F     &kp G     &kp H     &kp J      &kp K     &kp L   &kp SEMI &kp DQT
-&kp DEL    &kp Z &kp X &kp C    &kp V     &kp B     &kp N     &kp M      &kp COMMA &kp DOT &kp FSLH &kp RET
-           &kp LCTRL &kp LGUI &kp LSHFT &mo LOWER &kp SPACE    &mo NUM &mo RAISE &kp RALT &kp RGUI &kp RCTRL
+&kp TAB    &kp Q &kp W &kp E    &kp R     &kp T     &kp Y     &kp U      &kp I     &kp O   &kp P     &kp BSPC
+&kp ESC    &kp A &kp S &kp D    &kp F     &kp G     &kp H     &kp J      &kp K     &kp L   &kp SEMI  &kp DQT
+&kp DEL    &kp Z &kp X &kp C    &kp V     &kp B     &kp N     &kp M      &kp COMMA &kp DOT &kp FSLH  &kp RET
+           &kp LGUI &kp LCTRL &kp LSHFT &mo LOWER &kp SPACE    &mo NUM &mo RAISE &kp RALT  &kp RCTRL &kp RGUI
             >;
         };
 
@@ -63,7 +63,7 @@
         raise_layer {
             display-name = "Raise";
             bindings = <
-&trans &none     &kp LBKT  &kp LPAR &kp PLUS  &kp PRCNT   &kp AMPS  &kp MINUS &kp RPAR &kp RBKT &kp BSPC &trans
+&trans &none     &kp LBKT  &kp LPAR &kp PLUS  &kp PRCNT   &kp AMPS  &kp MINUS &kp RPAR &kp RBKT &none    &trans
 &trans &kp EQUAL &kp GRAVE &kp LBRC &kp ASTRK &kp DLLR    &kp AT    &kp UNDER &kp RBRC &kp BSLH &kp FSLH &kp SQT
 &trans &kp COLON &kp LT    &kp HASH &kp EXCL  &kp TILDE   &kp CARET &kp QMARK &kp PIPE &kp GT   &kp SQT  &trans
        &trans &trans &trans &trans &trans                 &trans &trans &trans &trans &trans
