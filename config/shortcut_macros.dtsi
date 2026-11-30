@@ -63,3 +63,14 @@
             , <&macro_release &kp LCTRL>
         ;
     };
+
+    shft_enter: shft_enter {
+        compatible = "zmk,behavior-macro";
+        #binding-cells = <0>;
+        
+        bindings
+            = <&macro_press   &kp LSHFT>
+            , <&macro_tap     &kp RET>
+            , <&macro_release &kp LSHFT>
+        ;
+    };
