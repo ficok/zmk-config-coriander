@@ -22,7 +22,6 @@
  *      │ 36 │ 37 │ 38 │ 39 │ 40 │   │ 41 │ 42 │ 43 │ 44 │ 45 │
  *      └────┴────┴────┴────┴────┘   └────┴────┴────┴────┴────┘
  */
-
 / {
     #include "shortcut_macros.dtsi"
     #include "nav_macros.dtsi"
@@ -64,7 +63,7 @@
             display-name = "Raise";
             bindings = <
 &trans &kp LBKT  &kp LPAR &kp PLUS  &kp PRCNT &none       &none     &kp AMPS  &kp MINUS &kp RPAR &kp RBKT &trans
-&trans &kp EQUAL &kp GRAVE &kp LBRC &kp ASTRK &kp DLLR    &kp AT    &kp UNDER &kp RBRC  &kp BSLH &kp FSLH &trans
+&trans &kp EQUAL &kp GRAVE &kp LBRC &kp ASTRK &kp DLLR    &kp AT    &kp UNDER &kp RBRC  &kp BSLH &kp FSLH &kp RET
 &trans &kp COLON &kp LT    &kp HASH &kp EXCL  &kp TILDE   &kp CARET &kp QMARK &kp PIPE  &kp GT   &kp SQT  &trans
        &trans &trans &trans &trans &trans                 &trans &trans &trans &trans &trans
             >;
