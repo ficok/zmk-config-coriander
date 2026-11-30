@@ -63,7 +63,7 @@
             display-name = "Raise";
             bindings = <
 &trans &kp LBKT  &kp LPAR &kp PLUS  &kp PRCNT &none       &none     &kp AMPS  &kp MINUS &kp RPAR &kp RBKT &trans
-&trans &kp EQUAL &kp GRAVE &kp LBRC &kp ASTRK &kp DLLR    &kp AT    &kp UNDER &kp RBRC  &kp BSLH &kp FSLH &trans
+&trans &kp EQUAL &kp GRAVE &kp LBRC &kp ASTRK &kp DLLR    &kp AT    &kp UNDER &kp RBRC  &kp BSLH &kp FSLH &shft_enter
 &trans &kp COLON &kp LT    &kp HASH &kp EXCL  &kp TILDE   &kp CARET &kp QMARK &kp PIPE  &kp GT   &kp SQT  &trans
        &trans &trans &trans &trans &trans                 &trans &trans &trans &trans &trans
             >;
